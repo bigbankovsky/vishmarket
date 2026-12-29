@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "ВышМаркет (КПО ДЗ-4)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Account",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "X-User-Id", "value": "student-1"}],
+        "url": "http://localhost:8080/api/accounts"
+      }
+    },
+    {
+      "name": "Deposit Account",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "X-User-Id", "value": "student-1"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {"mode": "raw", "raw": "{\"amount\": 500}"},
+        "url": "http://localhost:8080/api/accounts/deposit"
+      }
+    },
+    {
+      "name": "Get Balance",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "X-User-Id", "value": "student-1"}],
+        "url": "http://localhost:8080/api/accounts/balance"
+      }
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "X-User-Id", "value": "student-1"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {"mode": "raw", "raw": "{\"amount\": 250, \"description\": \"Термос Горячий фикс\"}"},
+        "url": "http://localhost:8080/api/orders"
+      }
+    },
+    {
+      "name": "List Orders",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "X-User-Id", "value": "student-1"}],
+        "url": "http://localhost:8080/api/orders"
+      }
+    },
+    {
+      "name": "Get Order By ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/orders/{{order_id}}"
+      }
+    }
+  ]
+}

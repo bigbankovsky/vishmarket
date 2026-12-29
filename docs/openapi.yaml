@@ -1,0 +1,84 @@
+openapi: 3.0.3
+info:
+  title: ВышМаркет API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/accounts:
+    post:
+      summary: Создать счёт пользователя
+      parameters:
+        - in: header
+          name: X-User-Id
+          required: true
+          schema: { type: string }
+      responses:
+        "201": { description: Счёт создан }
+        "409": { description: Счёт уже существует }
+  /api/accounts/deposit:
+    post:
+      summary: Пополнить счёт
+      parameters:
+        - in: header
+          name: X-User-Id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount: { type: integer, example: 500 }
+      responses:
+        "200": { description: Баланс обновлён }
+  /api/accounts/balance:
+    get:
+      summary: Просмотр баланса
+      parameters:
+        - in: header
+          name: X-User-Id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Текущий баланс }
+  /api/orders:
+    post:
+      summary: Создать заказ (асинхронная оплата)
+      parameters:
+        - in: header
+          name: X-User-Id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount: { type: integer, example: 120 }
+                description: { type: string, example: "Кружка Я сдал КПО" }
+      responses:
+        "201": { description: Заказ создан в статусе NEW }
+    get:
+      summary: Список заказов пользователя
+      parameters:
+        - in: header
+          name: X-User-Id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Массив заказов }
+  /api/orders/{id}:
+    get:
+      summary: Статус отдельного заказа
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Заказ }
